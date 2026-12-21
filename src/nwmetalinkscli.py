@@ -27,7 +27,7 @@ class CLISTRING:
     OPTION_URLS_FLAGS : Final[list[str]] = ["--file_url"]
     OPTION_URLS_DEST : Final[str] = "file_url"
     OPTION_URLS_REQUIRED : Final[bool] = True
-    OPTION_URLS_HELP : Final[str] = "One or multiple download URLs to include in the metalink file."
+    OPTION_URLS_HELP : Final[str] = "One or multiple download URLs."
     OPTION_URLS_ACTION : Final[str] = "append"
 
     OPTION_FILENAMES_FLAGS : Final[list[str]] = ["--file_name"]
