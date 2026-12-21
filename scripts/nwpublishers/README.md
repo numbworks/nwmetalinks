@@ -120,13 +120,7 @@ Before importing a MetaLink file, it could be a good practice to disable the `Do
 Run it against multiple `file_url` / `file_name` pairs:
 
 ```sh
-root@e584fefc57f0:/# alias nwml="python src/nwmetalinkscli.py"
-root@e584fefc57f0:/# nwml \
-	--package_name "SomePackageName" \
-	--file_url "http://something.com/file1.zip" \
-	--file_url "http://something.com/file2.zip" \
-	--file_name "something_file1.zip" \
-	--file_name "something_file2.zip"
+nwmetalinkscli --package_name "SomePackageName" --file_url "http://something.com/file1.zip" --file_url "http://something.com/file2.zip" --file_name "something_file1.zip" --file_name "something_file2.zip"
 ```
 
 ```
