@@ -2,7 +2,7 @@
 
 # --- CONFIGURATION ---
 PROJECT_NAME="nwmetalinks"
-PROJECT_VERSION="2.1.0"
+PROJECT_VERSION="1.1.0"
 PROJECT_ALIAS="nwml"
 CLI_NAME="nwmetalinkscli"
 
