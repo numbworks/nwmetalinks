@@ -1,4 +1,6 @@
 v1.1.0
+- Application:
+	- Feature: added initial CLI implementation.
 - Maintenance:
 	- Added SeeAlso-responsibleai.
 - Documentation:
