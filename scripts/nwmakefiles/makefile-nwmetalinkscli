@@ -8,8 +8,6 @@ MODULE_NAME = "nwmetalinkscli"
 	codemetrics-concise \
 	compile-concise \
 	coverage-concise \
-	setupinfo-concise \
-	tryinstall-concise \
 	type-concise \
 	unittest-concise \
 	all-concise
@@ -17,11 +15,8 @@ MODULE_NAME = "nwmetalinkscli"
 all-concise: \
 	clear \
 	makefile-info \
-	changelog-concise \
 	codemetrics-concise \
 	compile-concise \
 	coverage-concise \
-	setupinfo-concise \
-	tryinstall-concise \
 	type-concise \
 	unittest-concise
