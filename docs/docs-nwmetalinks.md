@@ -6,7 +6,7 @@ Contact: numbworks@gmail.com
 | Date | Author | Description |
 |---|---|---|
 | 2026-11-22 | numbworks | Created. |
-| 2026-11-22 | numbworks | Last updated (v1.0.0). |
+| 2026-12-21 | numbworks | Last updated (v1.1.0). |
 
 ## Introduction
 
@@ -97,6 +97,12 @@ This project includes portions of the `nwmakefiles` project, which is documented
 To know more about the package publishing logic, please give a look to the following document:
 
 - [docs-nwpublishers-python.md](SeeAlso-nwpublishers/docs-nwpublishers-python.md)
+
+## See Also: `responsibleai`
+
+To understand the AI-related guidelines adopted by this project, please give a look to the following document:
+
+- [docs-responsibleai](SeeAlso-responsibleai/docs-responsibleai.md)
 
 ## See Also: `userguide`
 
