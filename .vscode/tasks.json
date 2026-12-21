@@ -8,15 +8,33 @@
             "problemMatcher": []
         },
         {
+            "label": "nwmetalinkscli: all-concise",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/scripts/nwmakefiles && make -f makefile-nwmetalinkscli all-concise",
+            "problemMatcher": []
+        },
+        {
             "label": "nwmetalinks: coverage-verbose",
             "type": "shell",
             "command": "cd ${workspaceFolder}/scripts/nwmakefiles && make -f makefile-nwmetalinks coverage-verbose",
             "problemMatcher": []
         },
         {
+            "label": "nwmetalinkscli: coverage-verbose",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/scripts/nwmakefiles && make -f makefile-nwmetalinkscli coverage-verbose",
+            "problemMatcher": []
+        },
+        {
             "label": "nwmetalinks: update-codecoverage",
             "type": "shell",
             "command": "cd ${workspaceFolder}/scripts/nwmakefiles && make -f makefile-nwmetalinks update-codecoverage",
+            "problemMatcher": []
+        },
+        {
+            "label": "nwmetalinkscli: update-codecoverage",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/scripts/nwmakefiles && make -f makefile-nwmetalinkscli update-codecoverage",
             "problemMatcher": []
         },
 

@@ -5,7 +5,7 @@ import unittest
 
 # LOCAL MODULES
 sys.path.append(os.path.dirname(__file__).replace('tests', 'src'))
-from nwmetalinks import _MessageCollection, Validator, MetaLinkFactory
+from nwmetalinks import _MessageCollectionValidator, Validator, MetaLinkFactory
 
 # SUPPORT METHODS
 # TEST CLASSES
@@ -16,7 +16,7 @@ class ValidatorTestCase(unittest.TestCase):
         # Arrange
         str_val : str = None # type: ignore
         str_name : str = "package_name"
-        expected : str = _MessageCollection.provided_package_name_null_or_empty(str_name)
+        expected : str = _MessageCollectionValidator.provided_package_name_null_or_empty(str_name)
 
         # Act, Assert
         with self.assertRaises(ValueError) as context:
@@ -28,7 +28,7 @@ class ValidatorTestCase(unittest.TestCase):
         # Arrange
         str_val : str = "   "
         str_name : str = "package_name"
-        expected : str = _MessageCollection.provided_package_name_null_or_empty(str_name)
+        expected : str = _MessageCollectionValidator.provided_package_name_null_or_empty(str_name)
 
         # Act, Assert
         with self.assertRaises(ValueError) as context:
@@ -48,7 +48,7 @@ class ValidatorTestCase(unittest.TestCase):
         # Arrange
         instance : object = None
         instance_name : str = "files"
-        expected : str = _MessageCollection.provided_instance_null(instance_name)
+        expected : str = _MessageCollectionValidator.provided_instance_null(instance_name)
 
         # Act, Assert
         with self.assertRaises(ValueError) as context:
@@ -68,7 +68,7 @@ class ValidatorTestCase(unittest.TestCase):
         # Arrange
         lst : list = [1, None, 3]
         lst_name : str = "urls"
-        expected : str = _MessageCollection.provided_list_contains_null(lst_name)
+        expected : str = _MessageCollectionValidator.provided_list_contains_null(lst_name)
 
         # Act, Assert
         with self.assertRaises(ValueError) as context:
@@ -81,7 +81,7 @@ class ValidatorTestCase(unittest.TestCase):
         # Arrange
         urls : list[str] = ["https://example.com/file1.zip"]
         file_names : list[str] = ["file1.zip", "file2.zip"]
-        expected : str = _MessageCollection.list_counts_do_not_match()
+        expected : str = _MessageCollectionValidator.list_counts_do_not_match()
 
         # Act, Assert
         with self.assertRaises(ValueError) as context:
@@ -93,7 +93,7 @@ class ValidatorTestCase(unittest.TestCase):
 
         # Arrange
         file_tuple : tuple[str, str] = (None, "file.zip") # type: ignore
-        expected : str = _MessageCollection.provided_file_entry_null_url(file_tuple)
+        expected : str = _MessageCollectionValidator.provided_file_entry_null_url(file_tuple)
 
         # Act, Assert
         with self.assertRaises(Exception) as context:
@@ -104,7 +104,7 @@ class ValidatorTestCase(unittest.TestCase):
 
         # Arrange
         file_tuple : tuple[str, str] = ("https://example.com/file.zip", "  ")
-        expected : str = _MessageCollection.provided_file_entry_null_filename(file_tuple)
+        expected : str = _MessageCollectionValidator.provided_file_entry_null_filename(file_tuple)
 
         # Act, Assert
         with self.assertRaises(Exception) as context:
