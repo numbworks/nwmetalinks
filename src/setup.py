@@ -1,7 +1,7 @@
 '''Contains packaging instructions.'''
 
 # GLOBAL MODULES
-from setupinfo import PROJECT_VERSION, PROJECT_AUTHOR, PROJECT_URL, LIBRARY_NAME, LIBRARY_DESCRIPTION
+from setupinfo import CLI_NAME, PROJECT_VERSION, PROJECT_AUTHOR, PROJECT_URL, LIBRARY_NAME, LIBRARY_DESCRIPTION
 from setuptools import setup
 
 # SETUP
@@ -12,9 +12,13 @@ if __name__ == "__main__":
         description = LIBRARY_DESCRIPTION,
         author = PROJECT_AUTHOR,
         url = PROJECT_URL,
-        py_modules = [ LIBRARY_NAME, "setupinfo" ],
+        py_modules = [ LIBRARY_NAME, CLI_NAME, "setupinfo" ],
         install_requires = [ ],
         python_requires = ">=3.12",
         license = "MIT",
-        entry_points = { }
+        entry_points = {
+            'console_scripts': [
+                f'{CLI_NAME} = {CLI_NAME}:main',
+            ]
+        }
     )

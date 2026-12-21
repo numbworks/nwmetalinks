@@ -115,6 +115,42 @@ Before importing a MetaLink file, it could be a good practice to disable the `Do
 4. Untick (disable) this option.
 4. Done!
 
+## Examples
+
+Run it against multiple `file_url` / `file_name` pairs:
+
+```sh
+nwmetalinkscli --package_name "SomePackageName" --file_url "http://something.com/file1.zip" --file_url "http://something.com/file2.zip" --file_name "something_file1.zip" --file_name "something_file2.zip"
+```
+
+```
+******************************************
+'##::: ##:'##:::::'##:'##::::'##:'##::::::
+ ###:: ##: ##:'##: ##: ###::'###: ##::::::
+ ####: ##: ##: ##: ##: ####'####: ##::::::
+ ## ## ##: ##: ##: ##: ## ### ##: ##::::::
+ ##. ####: ##: ##: ##: ##. #: ##: ##::::::
+ ##:. ###: ##: ##: ##: ##:... ##: ##::::::
+ ##::. ##:. ###. ###:: ##:::: ##: ########
+..::::..:::...::...:::..:::::..::........:
+***********************Version: 1.1.0*****
+
+package_name: 'SomePackageName'
+file_url: '['http://something.com/file1.zip', 'http://something.com/file2.zip']'
+file_name: '['something_file1.zip', 'something_file2.zip']'
+
+<?xml version="1.0" encoding="utf-8"?>
+<metalink xmlns="urn:ietf:params:xml:ns:metalink" version="4.0">
+  <identity>SomePackageName</identity>
+  <file name="something_file1.zip">
+    <url>http://something.com/file1.zip</url>
+  </file>
+  <file name="something_file2.zip">
+    <url>http://something.com/file2.zip</url>
+  </file>
+</metalink>
+```
+
 ## Links
 
 - Source: https://github.com/numbworks/nwmetalinks

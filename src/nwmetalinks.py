@@ -41,10 +41,6 @@ class _MessageCollectionValidator():
     @staticmethod
     def provided_file_entry_null_filename(file_entry : tuple) -> str:
         return f"The provided file entries has a null or empty fileName ('{file_entry}')."
-class _MessageCollection(
-        _MessageCollectionValidator):
-
-    '''Collects all the messages used for logging and for the exceptions.'''
 class Validator():
 
     '''Collects all validation methods.'''
@@ -55,7 +51,7 @@ class Validator():
         '''Validates that the provided string is not None, empty, or whitespace.'''
 
         if str_val is None or not str(str_val).strip():
-            raise ValueError(_MessageCollection.provided_package_name_null_or_empty(str_name))
+            raise ValueError(_MessageCollectionValidator.provided_package_name_null_or_empty(str_name))
 
     @staticmethod
     def validate_instance(instance : object, instance_name : str = "instance") -> None:
@@ -63,7 +59,7 @@ class Validator():
         '''Validates that the provided instance is not None.'''
 
         if instance is None:
-            raise ValueError(_MessageCollection.provided_instance_null(instance_name))
+            raise ValueError(_MessageCollectionValidator.provided_instance_null(instance_name))
 
     @staticmethod
     def validate_list(lst : list, lst_name : str = "lst") -> None:
@@ -73,7 +69,7 @@ class Validator():
         Validator.validate_instance(instance = lst, instance_name = lst_name)
 
         if any(x is None for x in lst):
-            raise ValueError(_MessageCollection.provided_list_contains_null(lst_name))
+            raise ValueError(_MessageCollectionValidator.provided_list_contains_null(lst_name))
 
     @staticmethod
     def validate_urls_and_filenames(urls : list[str], file_names : list[str]) -> None:
@@ -84,7 +80,7 @@ class Validator():
         Validator.validate_list(lst = file_names, lst_name = "file_names")
 
         if len(urls) != len(file_names):
-            raise ValueError(_MessageCollection.list_counts_do_not_match(urls_name = "urls", file_names_name = "file_names"))
+            raise ValueError(_MessageCollectionValidator.list_counts_do_not_match(urls_name = "urls", file_names_name = "file_names"))
 
     @staticmethod
     def validate_tuple(tpl : tuple[str, str]) -> None:
@@ -94,10 +90,10 @@ class Validator():
         url, file_name = tpl
 
         if url is None or not str(url).strip():
-            raise Exception(_MessageCollection.provided_file_entry_null_url(tpl))
+            raise Exception(_MessageCollectionValidator.provided_file_entry_null_url(tpl))
 
         if file_name is None or not str(file_name).strip():
-            raise Exception(_MessageCollection.provided_file_entry_null_filename(tpl))
+            raise Exception(_MessageCollectionValidator.provided_file_entry_null_filename(tpl))
 
     @staticmethod
     def validate_tuples(tuples : list[tuple[str, str]]) -> None:
@@ -107,7 +103,7 @@ class Validator():
         Validator.validate_instance(instance = tuples, instance_name = "tuples")
 
         if any(x is None for x in tuples):
-            raise ValueError(_MessageCollection.provided_list_contains_null("tuples"))
+            raise ValueError(_MessageCollectionValidator.provided_list_contains_null("tuples"))
 
         for tpl in tuples:
             Validator.validate_tuple(tpl = tpl)
